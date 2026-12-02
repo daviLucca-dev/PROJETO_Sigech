@@ -1,58 +1,181 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIGECH
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>Sistema de Gerenciamento de Chaves</strong><br>
+  Uma solução web para tornar o controle de chaves escolares mais organizado, seguro e rastreável.
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="https://img.shields.io/badge/status-em%20desenvolvimento-237A57?style=for-the-badge" alt="Status: em desenvolvimento">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3+">
+  <img src="https://img.shields.io/badge/MySQL-database-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Sobre o projeto
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+O **SIGECH** é um sistema web desenvolvido para modernizar o processo de gerenciamento de chaves dos ambientes escolares do SESI. A proposta é substituir controles manuais por registros digitais, centralizados e de fácil consulta.
 
-## Learning Laravel
+Com o sistema, a instituição poderá acompanhar a disponibilidade das chaves, identificar os responsáveis por cada retirada e manter o histórico das movimentações.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+> **Objetivo:** simplificar a rotina de controle de chaves, reduzir falhas nos registros e aumentar a rastreabilidade das movimentações.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Funcionalidades
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+O projeto está sendo desenvolvido de forma incremental. A primeira versão (MVP) contempla as funcionalidades essenciais:
 
-## Agentic Development
+### Funcionário
+- Acesso ao sistema por meio de login individual.
+- Consulta das chaves cadastradas e de sua disponibilidade.
+- Registro de retirada e devolução de chaves.
+- Consulta do próprio histórico de movimentações.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Gestor
+- Gerenciamento de usuários e seus níveis de acesso.
+- Cadastro e gerenciamento de chaves.
+- Cadastro e gerenciamento de ambientes.
+- Consulta geral das movimentações.
+- Acompanhamento da situação das chaves.
+
+## Perfis de acesso
+
+| Perfil | Permissões principais |
+|---|---|
+| **Funcionario** | Consultar chaves, realizar retiradas e devoluções e visualizar seu histórico. |
+| **Gestor** | Administrar usuários, chaves e ambientes, além de acompanhar todas as movimentações. |
+
+O acesso às funcionalidades é organizado de acordo com o perfil e a situação cadastral do usuário.
+
+## Tecnologias
+
+| Tecnologia | Utilização |
+|---|---|
+| **PHP 8.3+** | Linguagem principal do Back-end |
+| **Laravel 13** | Framework para estruturação da aplicação |
+| **MySQL** | Banco de dados relacional |
+| **HTML5** | Estrutura das páginas |
+| **CSS3** | Estilização e responsividade |
+| **JavaScript** | Interatividade das interfaces |
+| **Vite** | Ferramenta de build dos recursos Front-end |
+
+## Organização do desenvolvimento
+
+O SIGECH está sendo construído em etapas:
+
+1. **Levantamento de requisitos:** identificação das necessidades e definição das funcionalidades.
+2. **Modelagem de dados:** planejamento das entidades e dos relacionamentos do banco de dados.
+3. **Prototipação e interface:** criação das telas e definição da experiência de uso.
+4. **Desenvolvimento:** implementação das funcionalidades de Front-end e Back-end.
+5. **Integração e testes:** validação dos fluxos de acesso e das movimentações.
+6. **Aprimoramento:** correções e melhorias a partir dos testes e das validações.
+
+## Como executar o projeto
+
+### Pré-requisitos
+
+Antes de começar, tenha instalado:
+
+- PHP 8.3 ou superior;
+- Composer;
+- Node.js e npm;
+- MySQL;
+- Git.
+
+### 1. Clone o repositório
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/daviLucca-dev/PROJETO_Sigech.git
+cd PROJETO_Sigech
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Instale as dependências do PHP
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configure o ambiente
 
-## Code of Conduct
+Crie o arquivo `.env` a partir do exemplo:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+No Windows, se o comando `cp` não estiver disponível, copie manualmente o arquivo `.env.example` e renomeie a cópia para `.env`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Configure no arquivo `.env` as credenciais e o nome do banco de dados MySQL que será utilizado.
 
-## License
+### 4. Prepare o banco de dados
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Crie o banco de dados no MySQL e execute as migrations:
+
+```bash
+php artisan migrate
+```
+
+### 5. Instale as dependências do Front-end
+
+```bash
+npm install
+```
+
+### 6. Inicie a aplicação
+
+Em um terminal, execute:
+
+```bash
+php artisan serve
+```
+
+Em outro terminal, inicie o Vite:
+
+```bash
+npm run dev
+```
+
+A aplicação ficará disponível no endereço informado pelo Artisan, normalmente:
+
+```
+http://127.0.0.1:8000
+```
+
+## Estrutura geral do Laravel
+
+O projeto segue a organização padrão de uma aplicação Laravel. Entre os diretórios principais:
+
+- `app/` — lógica da aplicação, controladores e modelos;
+- `database/` — migrations, seeders e factories;
+- `public/` — arquivos públicos;
+- `resources/` — views e recursos de interface;
+- `routes/` — definição das rotas;
+- `tests/` — testes automatizados.
+
+## Segurança e integridade
+
+Alguns cuidados importantes para a aplicação:
+
+- Senhas devem ser armazenadas com hash, nunca em texto puro.
+- Rotas e funcionalidades devem respeitar os níveis de acesso.
+- Usuários inativos não devem conseguir acessar o sistema.
+- As operações de retirada e devolução devem manter registros consistentes.
+- Backups periódicos devem ser realizados para reduzir o risco de perda de dados.
+
+## Status
+
+**Em desenvolvimento.** O SIGECH está sendo implementado gradualmente, com foco inicial no MVP e nas operações essenciais de gerenciamento de chaves.
+
+## Repositório
+
+Acompanhe o desenvolvimento e a evolução do projeto:
+
+**[daviLucca-dev/PROJETO_Sigech](https://github.com/daviLucca-dev/PROJETO_Sigech)**
+
+---
+
+<p align="center">
+  Desenvolvido como projeto de desenvolvimento de sistemas para aplicação no contexto escolar.
+</p>
