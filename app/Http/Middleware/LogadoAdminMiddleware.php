@@ -41,7 +41,7 @@ class LogadoAdminMiddleware
                 } else {
                     Cookie::forget('usuario_id');
                     Cookie::forget('token');
-                    return redirect()->route('login');
+                    return redirect('/LoginPage');
                 }
                 
             }

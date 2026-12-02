@@ -10,8 +10,14 @@ class movimentacao extends Model
 
     protected $fillable = [
         'id_chave',
-        'id_funcionario',
-        'data_hora_retirada',
-        'data_hora_devolucao'
+        'id_funcionario_retirada',
+        'id_funcionario_devolucao',
+        'data_retirada',
+        'hora_retirada',
+        'data_devolucao',
+        'hora_devolucao',
+        'tempo_utilizacao',
+        'tipo_devolucao',
+        'situacao'
     ];
 }

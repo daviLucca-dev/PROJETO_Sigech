@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -7,34 +8,36 @@ use App\Http\Controllers\FuncionarioHome;
 use App\Http\Controllers\RetirarChave;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\homeController;
+use App\Http\Controllers\AdminController;
 use App\Http\Middleware\LogadoWebMiddleware;
 use App\Http\Middleware\LogadoAdminMiddleware;
-use App\Http\Controllers\AdminController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::get('/SplashPage', [SplashPage::class, 'SplashPage']);
+
 Route::get('/LoginPage', [LoginPage::class, 'LoginPage']);
-Route::get('/FuncionarioHome', [FuncionarioHome::class, 'FuncionarioHome']);
-Route::get('/RetirarChave', [RetirarChave::class, 'RetirarChave']);
-
-
-
 
 Route::get('/login', [LoginController::class, 'mostrarLogin'])
     ->name('login');
 
-Route::get('/FuncionarioHome', [FuncionarioHome::class, 'FuncionarioHome'])
-    ->middleware(LogadoWebMiddleware::class)
-    ->name('funcionario.home');
+// Páginas de funcionários: exigem autenticação válida.
+Route::middleware(LogadoWebMiddleware::class)->group(function () {
 
-Route::get('/home', [homeController::class, 'mostrarHome'])
-    ->middleware(LogadoWebMiddleware::class)
-    ->name('home');
+    Route::get('/FuncionarioHome', [FuncionarioHome::class, 'FuncionarioHome'])
+        ->name('funcionario.home');
 
+    Route::get('/home', [homeController::class, 'mostrarHome'])
+        ->name('home');
+
+    Route::get('/RetirarChave', [RetirarChave::class, 'RetirarChave'])
+        ->name('retirar.chave');
+
+});
+
+// Páginas administrativas: exigem autenticação e permissão de gestor.
 Route::get('/painel', [AdminController::class, 'mostrarAdmin'])
     ->middleware(LogadoAdminMiddleware::class)
     ->name('painel');
-

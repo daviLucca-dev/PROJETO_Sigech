@@ -6,48 +6,53 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use App\Models\UsuarioToken;
-use App\Models\Usuario;
+use App\Models\usuario;
+use App\Models\Admin;
 use Illuminate\Support\Facades\Cookie;
 use Carbon\Carbon;
-use App\Models\Admin;
 
 class LogadoWebMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Cookie::has('token') && Cookie::has('usuario_id')) {
-            $usuario_id = Cookie::get('usuario_id');
-            $token = Cookie::get('token');
-            $token_usuario = UsuarioToken::where('id_usuario', $usuario_id)
-                ->where('token', $token)
-                ->where('valido_ate', '>', Carbon::now())
-                ->first();
+        $usuario_id = $request->cookie('usuario_id');
+        $token = $request->cookie('token');
 
-            if ($token_usuario) {
-                $usuario = Usuario::find($usuario_id);
-                $request->usuario = $usuario;
-                $admin = Admin::where('id_usuario', $usuario_id)->first();
-                if ($admin) {
-                    $request->admin = 'S';
-                }else{
-                    $request->admin = 'N';
-                }
-
-                if ($usuario) {
-                    $request->usuario = $usuario;
-                    return $next($request);
-                }
-            }
+        if (!$usuario_id || !$token) {
+            return $this->redirecionarLogin();
         }
 
+        $token_usuario = UsuarioToken::where('id_usuario', $usuario_id)
+            ->where('token', $token)
+            ->where('valido_ate', '>', Carbon::now())
+            ->first();
+
+        if (!$token_usuario) {
+            return $this->redirecionarLogin();
+        }
+
+        $usuario_atual = usuario::find($usuario_id);
+
+        if (
+            !$usuario_atual ||
+            strcasecmp($usuario_atual->situacao ?? '', 'Ativo') !== 0
+        ) {
+            return $this->redirecionarLogin();
+        }
+
+        $admin = Admin::where('id_usuario', $usuario_id)->first();
+
+        $request->attributes->set('usuario', $usuario_atual);
+        $request->attributes->set('admin', $admin ? 'S' : 'N');
+
+        return $next($request);
+    }
+
+    private function redirecionarLogin()
+    {
         Cookie::queue(Cookie::forget('usuario_id'));
         Cookie::queue(Cookie::forget('token'));
 
-        return redirect()->route('login');
+        return redirect('/LoginPage');
     }
 }
