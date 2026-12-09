@@ -17,7 +17,7 @@ use App\Http\Controllers\Perfil;
 use App\Http\Controllers\Ajuda;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('/SplashPage');
 });
 
 Route::get('/SplashPage', [SplashPage::class, 'SplashPage']);
