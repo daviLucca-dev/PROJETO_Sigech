@@ -1,3 +1,8 @@
+
+/* ==============================
+   RESET E CONFIGURAÇÕES GERAIS
+============================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -30,7 +35,7 @@ a {
 
 
 /* ==============================
-   ESTRUTURA
+   ESTRUTURA PRINCIPAL
 ============================== */
 
 .app {
@@ -45,7 +50,6 @@ a {
 
 .sidebar {
     position: fixed;
-
     top: 0;
     left: 0;
 
@@ -53,7 +57,6 @@ a {
     height: 100vh;
 
     background: #111115;
-
     color: white;
 
     padding: 28px 16px 20px;
@@ -77,13 +80,13 @@ a {
     padding: 0 12px;
 
     border-bottom: 1px solid #2a2a2f;
-
     margin-bottom: 17px;
 }
 
 .logo img {
     width: 145px;
     height: auto;
+
     display: block;
     object-fit: contain;
 }
@@ -102,7 +105,6 @@ a {
 
     display: flex;
     align-items: center;
-
     gap: 15px;
 
     padding: 0 15px;
@@ -167,7 +169,6 @@ a {
 
     display: flex;
     align-items: center;
-
     gap: 12px;
 }
 
@@ -176,7 +177,6 @@ a {
     height: 43px;
 
     border-radius: 50%;
-
     background: #e5092f;
 
     display: flex;
@@ -184,16 +184,18 @@ a {
     justify-content: center;
 
     color: white;
-
     font-size: 13px;
     font-weight: 700;
+
+    flex-shrink: 0;
 }
 
 .user-profile div:last-child {
     display: flex;
     flex-direction: column;
-
     gap: 3px;
+
+    min-width: 0;
 }
 
 .user-profile strong {
@@ -218,7 +220,6 @@ a {
     height: 8px;
 
     border-radius: 50%;
-
     background: #20a36a;
 }
 
@@ -230,13 +231,11 @@ a {
     height: 40px;
 
     border: 1px solid #39393f;
-
     background: transparent;
 
     color: #c7c7cc;
 
     border-radius: 8px;
-
     font-size: 11px;
 
     transition: .2s ease;
@@ -250,15 +249,15 @@ a {
 
 
 /* ==============================
-   CONTEÚDO
+   CONTEÚDO PRINCIPAL
 ============================== */
 
 .main-content {
     width: calc(100% - 284px);
-
     margin-left: 284px;
 
     min-height: 100vh;
+    min-width: 0;
 }
 
 
@@ -270,7 +269,6 @@ a {
     height: 82px;
 
     background: white;
-
     border-bottom: 1px solid #dedee2;
 
     display: flex;
@@ -282,9 +280,7 @@ a {
 
 .page-title h1 {
     font-size: 22px;
-
     font-weight: 800;
-
     letter-spacing: -.4px;
 }
 
@@ -295,18 +291,15 @@ a {
     height: 39px;
 
     border: 1px solid #dedee4;
-
     border-radius: 22px;
 
     padding: 0 17px;
 
     display: flex;
     align-items: center;
-
     gap: 8px;
 
     color: #60606a;
-
     font-size: 12px;
 }
 
@@ -320,8 +313,9 @@ a {
     height: 8px;
 
     border-radius: 50%;
-
     background: #199765;
+
+    flex-shrink: 0;
 }
 
 .separator {
@@ -334,9 +328,10 @@ a {
 ============================== */
 
 .content {
-    padding: 34px 39px;
-
+    width: 100%;
     max-width: 1600px;
+
+    padding: 34px 39px;
 }
 
 
@@ -346,11 +341,9 @@ a {
 
 .summary-grid {
     display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
     gap: 17px;
-
     margin-bottom: 29px;
 }
 
@@ -358,9 +351,7 @@ a {
     min-height: 152px;
 
     background: white;
-
     border: 1px solid #dedee4;
-
     border-radius: 14px;
 
     padding: 20px 22px;
@@ -376,7 +367,6 @@ a {
     height: 40px;
 
     border-radius: 10px;
-
     background: #f5f5f7;
 
     display: flex;
@@ -397,24 +387,20 @@ a {
 
 .summary-card strong {
     font-size: 34px;
-
     line-height: 1;
 
     font-weight: 700;
-
     margin-bottom: 6px;
 }
 
 .summary-card span {
     font-size: 12px;
-
     color: #72727b;
 }
 
 .summary-card.highlight .summary-icon {
     color: #d70c2d;
     background: #fff0f2;
-
     border: 1px solid #ffc8d0;
 }
 
@@ -427,26 +413,42 @@ a {
    GRID PRINCIPAL
 ============================== */
 
+/*
+   DUAS COLUNAS:
+   Esquerda: Minha Chave
+   Direita: Acesso Rápido + Movimentações
+*/
+
 .main-grid {
     display: grid;
 
-    grid-template-columns: minmax(0, 1.45fr) minmax(370px, .95fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, .95fr);
 
+    align-items: start;
     gap: 22px;
+
+    width: 100%;
+    min-width: 0;
 }
 
 
 /* ==============================
-   CHAVES
+   MINHA CHAVE
 ============================== */
 
 .keys-card {
-    min-height: 341px;
+    grid-column: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 190px;
+    height: fit-content;
+
+    align-self: start;
 
     background: white;
-
     border: 1px solid #dedee4;
-
     border-radius: 14px;
 
     padding: 24px;
@@ -454,15 +456,16 @@ a {
     box-shadow: 0 4px 12px rgba(0, 0, 0, .035);
 }
 
+.keys-card .section-title {
+    margin-bottom: 25px;
+}
 
-/* ==============================
-   TÍTULOS DAS SEÇÕES
-============================== */
+
+/* TÍTULOS DAS SEÇÕES */
 
 .section-title {
     display: flex;
     align-items: center;
-
     gap: 10px;
 }
 
@@ -471,27 +474,123 @@ a {
     height: 15px;
 
     border-radius: 5px;
-
     background: #e5092f;
+
+    flex-shrink: 0;
 }
 
 .section-title h2 {
     font-size: 12px;
-
     font-weight: 700;
 
     letter-spacing: 1.5px;
-
     color: #58606c;
 }
 
 
-/* ==============================
-   ESTADO SEM CHAVE
-============================== */
+/* ITEM DA CHAVE */
+
+.my-key-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 17px;
+
+    background: #fafafd;
+    border: 1px solid #e8e8ed;
+    border-radius: 12px;
+
+    transition: .2s ease;
+}
+
+.my-key-item:hover {
+    border-color: #e5092f;
+    background: #fffafb;
+}
+
+
+/* ÍCONE DA CHAVE */
+
+.my-key-icon {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+    background: #fff0f2;
+    color: #e5092f;
+}
+
+.my-key-icon svg {
+    width: 23px;
+    height: 23px;
+
+    stroke-width: 1.8;
+}
+
+
+/* INFORMAÇÕES DA CHAVE */
+
+.my-key-information {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.my-key-label {
+    color: #92929c;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.my-key-information strong {
+    color: #171717;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.my-key-information small {
+    color: #777783;
+    font-size: 11px;
+}
+
+
+/* STATUS DA CHAVE */
+
+.my-key-status {
+    margin-left: auto;
+    flex-shrink: 0;
+
+    padding: 7px 11px;
+
+    border-radius: 20px;
+
+    background: #eaf8ef;
+    color: #219653;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ESTADO SEM CHAVE */
 
 .no-key {
-    min-height: 250px;
+    min-height: 110px;
 
     display: flex;
     flex-direction: column;
@@ -500,23 +599,18 @@ a {
     justify-content: center;
 
     text-align: center;
+    gap: 8px;
 }
 
 .no-key strong {
-    font-size: 18px;
-
-    font-weight: 500;
-
+    font-size: 15px;
+    font-weight: 600;
     color: #171717;
-
-    margin-bottom: 7px;
 }
 
 .no-key p {
-    color: #72727b;
-
-    font-size: 17px;
-
+    color: #777783;
+    font-size: 12px;
     font-weight: 400;
 }
 
@@ -526,42 +620,44 @@ a {
 ============================== */
 
 .right-panel {
+    grid-column: 2;
+
+    width: 100%;
+    min-width: 0;
+
     display: flex;
     flex-direction: column;
-
-    gap: 27px;
+    gap: 22px;
 }
 
 
 /* ==============================
-   ATALHOS
+   ACESSO RÁPIDO
 ============================== */
 
 .shortcuts-card {
+    width: 100%;
+
     background: white;
-
     border: 1px solid #dedee4;
-
     border-radius: 14px;
 
     padding: 24px;
-
     min-height: 220px;
 
     box-shadow: 0 4px 12px rgba(0, 0, 0, .035);
 }
 
 .shortcut-button {
-    width: 100%;
+    display: block;
 
+    width: 100%;
     height: 47px;
 
     border-radius: 9px;
-
     margin-top: 11px;
 
     font-size: 14px;
-
     font-weight: 700;
 
     transition: .2s ease;
@@ -569,7 +665,6 @@ a {
 
 .shortcut-button.red {
     background: #e5092f;
-
     border: 1px solid #e5092f;
 
     color: white;
@@ -579,7 +674,6 @@ a {
 
 .shortcut-button.black {
     background: #151519;
-
     border: 1px solid #151519;
 
     color: white;
@@ -589,7 +683,6 @@ a {
 
 .shortcut-button.white {
     background: white;
-
     border: 1px solid #dedee4;
 
     color: #151515;
@@ -606,47 +699,91 @@ a {
 ============================== */
 
 .recent-card {
+    width: 100%;
+
     background: white;
-
     border: 1px solid #dedee4;
-
     border-radius: 14px;
 
-    padding: 0 24px 26px;
-
+    padding: 20px 24px 26px;
     min-height: 120px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .025);
 }
 
 .recent-card .section-title {
-    padding-top: 0;
-
     margin-bottom: 20px;
 }
 
-.recent-card .section-title h2 {
-    padding-top: 0;
-}
+
+/* SEM MOVIMENTAÇÕES */
 
 .no-movements {
     color: #687080;
-
     font-size: 14px;
-
     margin-top: 20px;
 }
 
 
+/* ITEM DE MOVIMENTAÇÃO */
+
+.movement-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 16px 0;
+
+    border-bottom: 1px solid #eeeeF1;
+}
+
+.movement-item:last-child {
+    border-bottom: none;
+}
+
+.movement-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.movement-info strong {
+    color: #20212a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.movement-info span {
+    color: #687080;
+    font-size: 12px;
+}
+
+.movement-status {
+    background: #f1f2f4;
+    color: #505665;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    white-space: nowrap;
+}
+
+
 /* ==============================
-   MOBILE MENU
+   MENU MOBILE
 ============================== */
 
 .mobile-menu {
     display: none;
 
     width: 30px;
-
     flex-direction: column;
-
     gap: 5px;
 }
 
@@ -655,7 +792,6 @@ a {
     height: 2px;
 
     background: #222;
-
     border-radius: 2px;
 }
 
@@ -676,11 +812,11 @@ a {
     }
 
     .summary-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .main-grid {
-        grid-template-columns: 1fr;
+    .content {
+        padding: 28px;
     }
 
 }
@@ -694,7 +830,6 @@ a {
 
     .sidebar {
         width: 75px;
-
         padding: 25px 10px;
     }
 
@@ -711,6 +846,7 @@ a {
     .logo img {
         width: 43px;
         height: 43px;
+
         object-fit: cover;
         object-position: left;
     }
@@ -753,12 +889,14 @@ a {
    MOBILE
 ============================== */
 
-@media (max-width: 650px) {
+@media (max-width: 760px) {
 
     .sidebar {
         transform: translateX(-100%);
 
         width: 250px;
+
+        padding: 25px 16px;
 
         transition: transform .25s ease;
     }
@@ -774,7 +912,6 @@ a {
 
     .topbar {
         height: 72px;
-
         padding: 0 18px;
     }
 
@@ -801,14 +938,12 @@ a {
     }
 
     .summary-grid {
-        grid-template-columns: 1fr 1fr;
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
     .summary-card {
         min-height: 135px;
-
         padding: 15px;
     }
 
@@ -820,12 +955,21 @@ a {
         font-size: 10px;
     }
 
+    /* Empilha os painéis somente em telas menores */
+
     .main-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .keys-card,
+    .right-panel {
+        grid-column: 1;
+        width: 100%;
     }
 
     .keys-card {
-        min-height: 300px;
+        min-height: 190px;
     }
 
     .no-key p {
@@ -855,4 +999,95 @@ a {
         font-size: 15px;
     }
 
+    .recent-card {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .movement-item {
+        align-items: flex-start;
+    }
+
+    .my-key-item {
+        padding: 13px;
+        gap: 10px;
+    }
+
+    .my-key-information strong {
+        font-size: 17px;
+    }
+
+    .my-key-status {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+
+}
+
+.main-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.45fr) minmax(370px, .95fr) !important;
+    align-items: start !important;
+    gap: 22px !important;
+    width: 100% !important;
+}
+
+.main-grid > .keys-card {
+    grid-column: 1 !important;
+    min-width: 0 !important;
+}
+
+.main-grid > .right-panel {
+    grid-column: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+}
+
+/* =========================================
+   CORREÇÃO DO GRID PRINCIPAL
+========================================= */
+
+.main-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.45fr) minmax(370px, 0.95fr) !important;
+    align-items: start !important;
+    gap: 22px !important;
+    width: 100%;
+}
+
+.main-grid > .keys-card {
+    grid-column: 1;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.main-grid > .right-panel {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.main-grid > .right-panel > section {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* TABLETS E TELAS MENORES */
+
+@media (max-width: 1000px) {
+    .main-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .main-grid > .keys-card,
+    .main-grid > .right-panel {
+        grid-column: 1;
+    }
 }

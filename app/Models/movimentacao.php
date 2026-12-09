@@ -20,4 +20,10 @@ class movimentacao extends Model
         'tipo_devolucao',
         'situacao'
     ];
+
+    // Relacionamento com a chave
+    public function chave()
+    {
+        return $this->belongsTo(chave::class, 'id_chave');
+    }
 }

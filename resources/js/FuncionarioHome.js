@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const currentTime = document.getElementById("currentTime");
-    const currentTimeCard = document.getElementById("currentTimeCard");
+    const currentTimeCard = document.getElementById("homeCurrentTime");
 
     const mobileMenu = document.getElementById("mobileMenu");
     const sidebar = document.querySelector(".sidebar");
@@ -118,17 +118,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================
-       SAIR
-    ========================= */
+   SAIR
+========================= */
 
-    if (logoutButton) {
+if (logoutButton) {
 
-        logoutButton.addEventListener("click", function () {
+    logoutButton.addEventListener("click", async function () {
 
-            window.location.href = "/LoginPage";
+        logoutButton.disabled = true;
 
-        });
+        try {
 
-    }
+            const response = await fetch('/api/logout', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin'
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.erro !== 'n') {
+                throw new Error(data.message || 'Erro ao sair do sistema.');
+            }
+
+            // Remover cookies
+            document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
+            document.cookie = 'usuario_id=; path=/; max-age=0; SameSite=Lax';
+
+            window.location.href = '/LoginPage';
+
+        } catch (error) {
+
+            console.error('Erro ao realizar logout:', error);
+
+            alert('Não foi possível sair do sistema. Tente novamente.');
+
+            logoutButton.disabled = false;
+
+        }
+
+    });
+
+}
 
 });

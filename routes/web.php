@@ -11,6 +11,8 @@ use App\Http\Controllers\homeController;
 use App\Http\Controllers\AdminController;
 use App\Http\Middleware\LogadoWebMiddleware;
 use App\Http\Middleware\LogadoAdminMiddleware;
+use App\Http\Controllers\DevolverChave;
+use App\Http\Controllers\MinhasMovimentacoes;
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,6 +36,18 @@ Route::middleware(LogadoWebMiddleware::class)->group(function () {
 
     Route::get('/RetirarChave', [RetirarChave::class, 'RetirarChave'])
         ->name('retirar.chave');
+
+    Route::post('/RetirarChave/confirmar', [RetirarChave::class, 'registrarRetirada'])
+        ->name('retirar.chave.confirmar');
+
+    Route::get('/DevolverChave', [DevolverChave::class, 'DevolverChave'])
+        ->name('devolver.chave');
+
+    Route::post('/DevolverChave/confirmar', [DevolverChave::class, 'registrarDevolucao'])
+        ->name('devolver.chave.confirmar');
+
+    Route::get('/MinhasMovimentacoes', [MinhasMovimentacoes::class, 'MinhasMovimentacoes'])
+    ->name('minhas.movimentacoes');
 
 });
 

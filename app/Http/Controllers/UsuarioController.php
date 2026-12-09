@@ -127,20 +127,34 @@ class UsuarioController extends Controller
         }
     }
 
-    public function Logout(Request $request){
-        $request->validate([
-            'usuario_id' => 'required|integer',
-            'token' => 'required|string',
-        ]);
+    public function logout(Request $request)
+{
+    $usuario_id = $request->cookie('usuario_id');
+    $token = $request->cookie('token');
 
-        $user_token = UsuarioToken::where('id_usuario', $request->usuario_id)
-        ->where('token', $request->token)
-        ->first();
-        if($user_token){
-            $user_token->delete();
-            return response()->json(['message' => 'Logout realizado com sucesso!','erro' => 'n'],200);
-        }else{
-            return response()->json(['message' => 'Token inválido!','erro' => 's'], 200);
-        }
+    if (!$usuario_id || !$token) {
+        return response()->json([
+            'message' => 'Usuário não autenticado.',
+            'erro' => 's'
+        ], 401);
     }
+
+    $user_token = UsuarioToken::where('id_usuario', $usuario_id)
+        ->where('token', $token)
+        ->first();
+
+    if (!$user_token) {
+        return response()->json([
+            'message' => 'Token inválido.',
+            'erro' => 's'
+        ], 401);
+    }
+
+    $user_token->delete();
+
+    return response()->json([
+        'message' => 'Logout realizado com sucesso!',
+        'erro' => 'n'
+    ], 200);
+}
 }
