@@ -27,6 +27,16 @@ export default defineConfig({
 
                 // MINHAS MOVIMENTAÇÕES
                 'resources/css/MinhasMovimentacoes.css',
+
+                // HISTÓRICO
+                'resources/css/Historico.css',
+
+                // PERFIL
+                'resources/css/Perfil.css',
+                'resources/js/Perfil.js',
+
+                // AJUDA
+                'resources/css/Ajuda.css',
             ],
             refresh: true,
             fonts: [

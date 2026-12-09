@@ -192,14 +192,63 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ESQUECI MINHA SENHA
+    
+// ESQUECI MINHA SENHA - MODAL PERSONALIZADO
 
-    forgotPassword.addEventListener('click', () => {
+const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+const closeForgotModal = document.getElementById('closeForgotModal');
+const confirmForgotModal = document.getElementById('confirmForgotModal');
 
-        alert(
-            'Para redefinir sua senha, procure a gestão responsável pelo SIGECH.'
-        );
+function openForgotModal() {
 
-    });
+    forgotPasswordModal.classList.add('show');
+    forgotPasswordModal.setAttribute('aria-hidden', 'false');
+
+    document.body.classList.add('modal-open');
+
+    closeForgotModal.focus();
+
+}
+
+function closeForgotModalWindow() {
+
+    forgotPasswordModal.classList.remove('show');
+    forgotPasswordModal.setAttribute('aria-hidden', 'true');
+
+    document.body.classList.remove('modal-open');
+
+    forgotPassword.focus();
+
+}
+
+forgotPassword.addEventListener('click', openForgotModal);
+
+closeForgotModal.addEventListener('click', closeForgotModalWindow);
+
+confirmForgotModal.addEventListener('click', closeForgotModalWindow);
+
+// Fechar clicando fora do card
+
+forgotPasswordModal.addEventListener('click', (event) => {
+
+    if (event.target === forgotPasswordModal) {
+        closeForgotModalWindow();
+    }
+
+});
+
+// Fechar pressionando ESC
+
+document.addEventListener('keydown', (event) => {
+
+    if (
+        event.key === 'Escape' &&
+        forgotPasswordModal.classList.contains('show')
+    ) {
+        closeForgotModalWindow();
+    }
+
+});
+
 
 });

@@ -79,7 +79,7 @@
                     <span>Minhas Movimentações</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="{{ route('historico') }}" class="nav-item">
                     <span class="nav-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <circle cx="12" cy="12" r="9"></circle>
@@ -89,7 +89,7 @@
                     <span>Histórico</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="{{ route('perfil') }}" class="nav-item">
                     <span class="nav-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <circle cx="12" cy="8" r="4"></circle>
@@ -99,7 +99,7 @@
                     <span>Perfil</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="{{ route('ajuda') }}" class="nav-item">
                     <span class="nav-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <circle cx="12" cy="12" r="9"></circle>

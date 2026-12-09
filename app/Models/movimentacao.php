@@ -26,4 +26,12 @@ class movimentacao extends Model
     {
         return $this->belongsTo(chave::class, 'id_chave');
     }
+
+    public function funcionarioRetirada()
+    {
+        return $this->belongsTo(
+            funcionario::class,
+            'id_funcionario_retirada'
+        );
+    }
 }

@@ -1,0 +1,56 @@
+
+.history-search {
+    margin-bottom: 22px;
+}
+
+.history-search input {
+    width: 100%;
+    max-width: 420px;
+    padding: 13px 16px;
+    border: 1px solid #dedee4;
+    border-radius: 9px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #30313a;
+    transition: .2s;
+}
+
+.history-search input:focus {
+    border-color: #e5092f;
+    box-shadow: 0 0 0 3px rgba(229, 9, 47, .07);
+}
+
+.history-employee {
+    margin-top: 17px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #eeeeF1;
+}
+
+.history-employee span {
+    display: block;
+    color: #9999a1;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+.history-employee strong {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #30313a;
+}
+
+.history-no-results {
+    padding: 30px 15px;
+    text-align: center;
+    font-size: 11px;
+    color: #888891;
+}
+
+@media (max-width: 650px) {
+    .history-search input {
+        max-width: 100%;
+    }
+}

@@ -127,6 +127,31 @@ class UsuarioController extends Controller
         }
     }
 
+    public function alterar_senha(Request $request)
+{
+    $request->validate([
+        'senha_atual' => 'required|string',
+        'nova_senha' => 'required|string|min:6|confirmed',
+    ]);
+
+    $usuario = $request->attributes->get('usuario');
+
+    if (!Hash::check($request->senha_atual, $usuario->senha)) {
+        return response()->json([
+            'message' => 'A senha atual está incorreta.',
+            'erro' => 's'
+        ], 422);
+    }
+
+    $usuario->senha = Hash::make($request->nova_senha);
+    $usuario->save();
+
+    return response()->json([
+        'message' => 'Senha alterada com sucesso!',
+        'erro' => 'n'
+    ], 200);
+}
+
     public function logout(Request $request)
 {
     $usuario_id = $request->cookie('usuario_id');

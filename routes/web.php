@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -13,6 +12,9 @@ use App\Http\Middleware\LogadoWebMiddleware;
 use App\Http\Middleware\LogadoAdminMiddleware;
 use App\Http\Controllers\DevolverChave;
 use App\Http\Controllers\MinhasMovimentacoes;
+use App\Http\Controllers\Historico;
+use App\Http\Controllers\Perfil;
+use App\Http\Controllers\Ajuda;
 
 Route::get('/', function () {
     return view('welcome');
@@ -48,6 +50,15 @@ Route::middleware(LogadoWebMiddleware::class)->group(function () {
 
     Route::get('/MinhasMovimentacoes', [MinhasMovimentacoes::class, 'MinhasMovimentacoes'])
     ->name('minhas.movimentacoes');
+
+    Route::get('/Historico', [Historico::class, 'Historico'])
+        ->name('historico');
+
+    Route::get('/Perfil', [Perfil::class, 'Perfil'])
+        ->name('perfil');
+
+    Route::get('/Ajuda', [Ajuda::class, 'Ajuda'])
+        ->name('ajuda');
 
 });
 

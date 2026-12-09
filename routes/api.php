@@ -34,6 +34,8 @@ Route::middleware(ApiAuthMiddleware::class)->group(function () {
 
     // Registro de ocorrências
     Route::post('/salvar_ocorrencia', [OcorrenciaController::class, 'salvar_ocorrencia']);
+
+    Route::post('/perfil/alterar-senha', [UsuarioController::class, 'alterar_senha']);
 });
 
 // Rotas exclusivas para gestores

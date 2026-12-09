@@ -101,6 +101,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    const historyButton = document.getElementById('historyButton');
+
+    if (historyButton) {
+        historyButton.addEventListener('click', () => {
+            window.location.href = '/Historico';
+        });
+    }
+
 
     /* =========================
        MOVIMENTAÇÕES

@@ -304,6 +304,71 @@
 
     <script src="LoginPage.js"></script>
 
+
+<!-- MODAL ESQUECI MINHA SENHA -->
+
+<div class="modal-overlay" id="forgotPasswordModal" aria-hidden="true">
+
+    <div
+        class="forgot-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="forgotModalTitle"
+        aria-describedby="forgotModalDescription"
+    >
+
+        <button
+            type="button"
+            class="modal-close"
+            id="closeForgotModal"
+            aria-label="Fechar"
+        >
+            &times;
+        </button>
+
+        <div class="modal-icon">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+            >
+                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                <path d="M12 14V17"></path>
+            </svg>
+
+        </div>
+
+        <span class="modal-label">RECUPERAÇÃO DE ACESSO</span>
+
+        <h2 id="forgotModalTitle">
+            Esqueceu sua senha?
+        </h2>
+
+        <p id="forgotModalDescription">
+            Para redefinir sua senha, procure a gestão responsável pelo SIGECH.
+            Nossa equipe poderá orientar você na recuperação do acesso.
+        </p>
+
+        <button
+            type="button"
+            class="modal-confirm-button"
+            id="confirmForgotModal"
+        >
+            ENTENDI
+        </button>
+
+        <div class="modal-footer">
+            SIGECH · Sistema de Gerenciamento de Chaves
+        </div>
+
+    </div>
+
+</div>
+
+
 </body>
 
 </html>

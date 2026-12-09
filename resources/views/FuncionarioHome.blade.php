@@ -181,7 +181,7 @@
                 <!-- HISTÓRICO -->
 
                 <a
-                    href="#"
+                    href="{{ route('historico') }}"
                     class="nav-item"
                 >
 
@@ -212,7 +212,7 @@
                 <!-- PERFIL -->
 
                 <a
-                    href="#"
+                    href="{{ route('perfil') }}"
                     class="nav-item"
                 >
 
@@ -243,7 +243,7 @@
                 <!-- AJUDA -->
 
                 <a
-                    href="#"
+                    href="{{ route('ajuda') }}"
                     class="nav-item"
                 >
 
